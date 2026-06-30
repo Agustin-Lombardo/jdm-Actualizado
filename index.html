@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Escape Room - El Laboratorio del Conocimiento</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- ========================================= -->
+    <!-- PANTALLA DE INICIO -->
+    <!-- ========================================= -->
+
+    <section id="pantallaInicio" class="pantalla">
+
+        <div id="pantallaCarga">
+
+            <h2 id="textoCarga">
+            Inicializando sistema...
+            </h2>
+
+        </div>
+
+        <div id="panelInicio" class="panelInicio oculto">
+
+            <div class="iconoInicio">
+            🧪
+            </div>
+
+            <h1>LABORATORIO DEL CONOCIMIENTO</h1>
+
+            <div class="estadoInicio">
+
+            <h2>⚠ SISTEMA DE EMERGENCIA</h2>
+
+            <div class="lineaEstado error">
+                🔴 Bases de datos dañadas
+            </div>
+
+            <div class="lineaEstado error">
+                🔴 Puerta principal bloqueada
+            </div>
+
+            <div class="lineaEstado correcto">
+                🟢 Energía de emergencia activa
+            </div>
+
+            </div>
+
+            <div class="objetivoInicio">
+
+            <h3>OBJETIVO</h3>
+
+            <p>
+                Recupera la información de los laboratorios científicos,
+                reúne los 11 dígitos del código y abre la puerta principal.
+            </p>
+
+            </div>
+
+            <button id="btnComenzar">
+
+            🚀 INICIAR MISIÓN
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ========================================= -->
+    <!-- PANTALLA MODO DE JUEGO -->
+    <!-- ========================================= -->
+
+    <section id="pantallaModo" class="oculto">
+
+        <div class="selectorModo" class="oculto">
+
+            <div class="tarjetaModo seleccionada" data-modo="individual">
+
+                        <div class="iconoModo">👤</div>
+
+                        <h2>INDIVIDUAL</h2>
+
+                        <p>
+                                 Un jugador deberá restaurar todos los laboratorios y escapar.
+                        </p>
+
+            </div>
+
+            <div class="tarjetaModo" data-modo="multijugador">
+
+                    <div class="iconoModo">👥</div>
+
+                    <h2>MULTIJUGADOR</h2>
+
+                    <p>
+                        Hasta cinco jugadores competirán por el mayor puntaje.
+                    </p>
+
+            </div>
+
+        </div>
+
+        <button id="btnModo">
+
+            🚀 CONTINUAR
+
+        </button>
+
+    </section>
+
+
+
+    <!-- ========================================= -->
+    <!-- CONFIGURACIÓN DE JUGADORES -->
+    <!-- ========================================= -->
+
+    <section id="pantallaJugadores" class="pantalla oculto">
+
+        <div class="contenedor">
+
+            <h1>Configuración</h1>
+
+            <p>
+
+                Selecciona la cantidad de jugadores.
+
+            </p>
+
+            <select id="cantidadJugadores">
+
+                <option value="1">1 jugador</option>
+
+                <option value="2">2 jugadores</option>
+
+                <option value="3">3 jugadores</option>
+
+                <option value="4">4 jugadores</option>
+
+                <option value="5">5 jugadores</option>
+
+            </select>
+
+            <hr>
+
+            <h2>
+
+                Nombres
+
+            </h2>
+
+            <!--
+                JavaScript generará automáticamente
+                los campos para escribir los nombres.
+            -->
+
+            <div id="listaJugadores">
+
+            </div>
+
+            <button id="btnCrearPartida">
+
+                INICIAR MISIÓN
+
+            </button>
+
+        </div>
+
+    </section>
+
+        <!-- ========================================= -->
+    <!-- INTRODUCCIÓN -->
+    <!-- ========================================= -->
+
+    <section id="pantallaIntro" class="pantalla oculto">
+
+        <div class="contenedor">
+
+            <h1>🖥️ Sistema del Laboratorio</h1>
+
+            <div id="textoIntro">
+
+                <!-- JavaScript escribirá aquí la introducción -->
+
+            </div>
+
+            <button id="btnEntrarLaboratorio" class="oculto">
+
+                ENTRAR AL LABORATORIO
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ========================================= -->
+    <!-- LABORATORIO -->
+    <!-- ========================================= -->
+
+    <section id="pantallaLaboratorio" class="pantalla oculto">
+
+        <div class="laboratorio">
+
+        <header class="cabeceraLaboratorio">
+
+            <h1>🧪 Laboratorio del Conocimiento</h1>
+
+            <p>
+                Recupera la información de cada ciencia y descubre el código final.
+            </p>
+
+        </header>
+
+
+
+        <div class="panelJuego">
+
+            <!-- Información del jugador -->
+
+    <aside class="panelIzquierdo">
+
+                <div class="tarjetaInfo">
+
+                    <h3>👤 JUGADOR</h3>
+
+                    <div id="nombreJugadorActual" class="datoGrande">-</div>
+
+                </div>
+
+        <div class="tarjetaInfo">
+
+                <h3>❤️ VIDAS</h3>
+
+                <div id="vidasJugador" class="datoGrande"> ❤️❤️❤️ </div>
+
+        </div>
+
+        <div class="tarjetaInfo">
+
+                <h3>⭐ PUNTAJE</h3>
+
+                    <div id="puntajeJugador" class="datoGrande"> 0 </div>
+
+        </div>
+
+        <div class="tarjetaEstado">
+
+            <h3>⚠ ESTABILIDAD DEL LABORATORIO</h3>
+
+            <progress
+                id="barraEstabilidad"
+                value="100"
+                max="100">
+            </progress>
+
+            <span id="porcentajeEstabilidad">
+                100%
+            </span>
+
+        </div>
+        <div class="tarjetaEstado">
+
+                        <h3>🔐 CÓDIGO OBTENIDO</h3>
+
+                        <div id="codigoVisual">_ _ _ _ _ _ _ _ _ _ _</div>
+
+        </div>
+
+    </aside>
+
+
+
+            <!-- Centro -->
+
+            <main class="panelCentral">
+
+    <div class="estadoSuperior">
+
+
+        
+
+    </div>
+
+    <div class="contenedorSala">
+
+        <div id="iconoSalaActual" class="iconoLaboratorio">
+
+            
+
+        </div>
+
+        <h1 id="nombreSalaActual">
+
+            
+
+        </h1>
+
+        <div class="descripcionSala">
+
+            <p id="objetivoSala">
+
+                Supera las cinco preguntas para obtener el primer número.
+
+            </p>
+
+        </div>
+
+        <button id="btnEntrarSala">
+
+            🧪 INGRESAR AL LABORATORIO
+
+        </button>
+
+    </div>
+
+</main>
+
+
+
+            <!-- Registro -->
+
+            <aside class="panelDerecho">
+
+    <div class="consolaLaboratorio">
+
+        <h2>📋 REGISTRO DEL SISTEMA</h2>
+
+        <div id="registroEventos">
+
+        </div>
+
+    </div>
+
+</aside>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ========================================= -->
+    <!-- SALA -->
+    <!-- ========================================= -->
+
+    <section id="pantallaSala" class="pantalla oculto">
+
+    <div id="introduccionSala">
+
+        <div class="tarjetaIntroduccion">
+
+            <div class="iconoIntroduccion">
+
+            
+
+            </div>
+
+            <h1 id="tituloLaboratorio">
+
+            Laboratorio de los Seres Vivos
+
+            </h1>
+
+            <h2 id="nombreCiencia">
+
+            
+
+            </h2>
+
+            <div class="estadoSala">
+
+                <strong>Estado:</strong>
+
+                <span id="estadoSala">
+                Base de datos dañada.
+                </span>
+
+            </div>
+
+
+            <button id="btnComenzarDesafio">
+
+            🧪 COMENZAR DESAFÍO
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <div id="contenidoDesafio" class="oculto">
+
+        <div class="contenedorSalaPregunta">
+
+            <div id="iconoSalaGrande">
+
+                🧬
+
+            </div>
+
+            <h1 id="tituloSala">
+
+                BIOLOGÍA
+
+            </h1>
+
+            <p id="objetivoActual">
+
+                Supera las cinco preguntas.
+
+            </p>
+
+            <hr>
+
+        <div id="contenidoDesafio">
+
+            <h2>
+
+                Pregunta
+
+                <span id="contadorPregunta">
+
+                    1 / 5
+
+                </span>
+
+            </h2>
+
+            <p id="preguntaActual">
+
+                Aquí aparecerá la pregunta.
+
+            </p>
+
+            <div id="opcionesRespuesta">
+
+                <!-- JavaScript genera las opciones -->
+
+            </div>
+
+            <button id="btnResponder">
+
+                RESPONDER
+
+            </button>
+
+
+        </div>
+
+            <div id="mensajeRespuesta">
+
+            </div>
+
+            <hr>
+
+            <div class="panelInferiorSala">
+
+                <div>
+
+                    Turno
+
+                    <strong id="turnoActual">
+
+                    </strong>
+
+                </div>
+
+                <div>
+
+                    ❤️
+
+                    <span id="vidasActuales">
+
+                        ❤️❤️❤️
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+    
+    </div>
+
+    </section>
+
+        <!-- ========================================= -->
+    <!-- PANTALLA FINAL -->
+    <!-- ========================================= -->
+
+    <section id="pantallaFinal" class="oculto">
+
+        <div class="panelPuertaFinal">
+
+            <div class="iconoPuerta">
+
+            🚪
+
+            </div>
+
+            <h1>
+
+            Puerta de Escape
+
+            </h1>
+
+            <p class="subtituloFinal">
+
+            Han recuperado los once fragmentos del código.
+            <br>
+            Introduzcan la clave final para restaurar el laboratorio.
+
+            </p>
+
+            <div class="estadoSistema">
+
+            <span>SISTEMA CENTRAL</span>
+
+            <progress
+            id="barraSistema"
+            value="100"
+            max="100">
+            </progress>
+
+            <small>
+            Estado: Operativo
+            </small>
+
+            </div>
+
+            <div class="contenedorCodigoFinal">
+
+            <label>
+
+            Código de acceso
+
+            </label>
+
+            <input
+            id="inputCodigo"
+            maxlength="11"
+            placeholder="__________">
+
+            </div>
+
+            <button id="btnAbrirPuerta">
+
+            🔓 ABRIR PUERTA
+
+            </button>
+
+            <div id="mensajeFinal">
+
+            </div>
+
+        </div>
+
+        <hr class="separadorFinal">
+
+        <div id="rankingContainer">
+
+            <h2>
+
+                🏆 Ranking Final
+
+            </h2>
+
+            <div id="rankingJugadores">
+
+            </div>
+
+        </div>
+
+        <div class="accionesFinales">
+
+        <button id="btnReiniciar">
+
+        🔄 JUGAR NUEVAMENTE
+
+        </button>
+
+        </div>
+
+    </section>
+
+
+<!-- ========================================= -->
+<!-- PANTALLA DESCIFRANDO CÓDIGO -->
+<!-- ========================================= -->
+
+<section id="pantallaCodigo" class="pantalla oculto">
+
+    <div class="contenedor">
+
+        <h1>
+
+            🔓 Descifrando Código
+
+        </h1>
+
+        <p id="textoDescifrado">
+
+            Conectando con el servidor...
+
+        </p>
+
+        <progress
+            id="barraDescifrado"
+            value="0"
+            max="100">
+        </progress>
+
+        <h2 id="codigoEncontrado">
+
+        </h2>
+
+    </div>
+
+</section>
+
+
+    <!-- ========================================= -->
+    <!-- GAME OVER -->
+    <!-- ========================================= -->
+
+    <section id="pantallaGameOver"
+             class="pantalla oculto">
+
+        <div class="contenedor">
+
+            <h1>
+
+                ☢ GAME OVER
+
+            </h1>
+
+            <h2>
+
+                El laboratorio ha colapsado
+
+            </h2>
+
+            <p>
+
+                Todos los jugadores fueron eliminados
+                o la estabilidad del laboratorio llegó a cero.
+
+            </p>
+
+            <button id="btnIntentarOtraVez">
+
+                VOLVER A INTENTAR
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ========================================= -->
+    <!-- AUDIO -->
+    <!-- ========================================= -->
+
+    <!-- Música de fondo -->
+    <audio
+        id="musicaFondo"
+        loop>
+
+    </audio>
+
+    <!-- Sonido correcto -->
+    <audio
+        id="sonidoCorrecto">
+
+    </audio>
+
+    <!-- Sonido incorrecto -->
+    <audio
+        id="sonidoIncorrecto">
+
+    </audio>
+
+    <!-- Victoria -->
+    <audio
+        id="sonidoVictoria">
+
+    </audio>
+
+    <!-- Derrota -->
+    <audio
+        id="sonidoDerrota">
+
+    </audio>
+
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
